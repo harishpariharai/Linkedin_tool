@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Colours from the wireframe. Use them as classes, e.g. bg-brand, text-muted, border-line. */
+@theme {
+  --color-canvas: #f4f5f7;
+  --color-ink: #16181d;
+  --color-body: #3a404c;
+  --color-muted: #5b6270;
+  --color-line: #e1e4ea;
+  --color-line-soft: #eef0f3;
+  --color-control: #d5d9e0;
+  --color-subtle: #eceef2;
+
+  --color-brand: #2b4fd6;
+  --color-brand-dark: #1e3aa8;
+  --color-brand-soft: #e6ecff;
+  --color-success: #085d3a;
+  --color-success-soft: #dcfae6;
+  --color-warning: #93370d;
+  --color-warning-soft: #fef0c7;
+  --color-danger: #b42318;
+  --color-danger-soft: #fee4e2;
+  --color-ai: #5b2bb8;
+  --color-ai-soft: #f3eeff;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-xl border border-line bg-white p-5;
+  }
+  .button {
+    @apply min-h-10 rounded-[9px] border px-3.5 text-[13px] font-medium disabled:opacity-50;
+  }
+  /* Filters: two columns on phones, one line on wider screens */
+  .filter-bar {
+    @apply grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap;
+  }
+  .form-control {
+    @apply min-h-10 w-full rounded-[9px] border border-control bg-white px-2.5 text-[13px] text-ink aria-invalid:border-danger;
+  }
+}
+
+/* iPhones and iPads zoom the page when a field smaller than 16px is tapped */
+@media (width < 64rem) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/*
+ * Tables with the class "stack-table" show every row as a card below 1280px.
+ * On the cells: data-label (heading shown in the card), stack-title (first line), stack-check (top right corner),
+ * stack-full (full width), stack-extra (left out on phones). On a row: stack-heading (group title).
+ * On a column heading: stack-keep (stays visible).
+ * Not in a layer on purpose, so these rules win over the desktop classes on the same elements.
+ */
+@media (width < 80rem) {
+  .stack-table,
+  .stack-table thead,
+  .stack-table thead tr,
+  .stack-table td {
+    display: block;
+  }
+  .stack-table th:not(.stack-keep) {
+    display: none;
+  }
+  .stack-table th.stack-keep {
+    display: block;
+  }
+  .stack-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-canvas);
+  }
+  .stack-table tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.625rem;
+    background: white;
+  }
+  .stack-table tbody .stack-heading {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .stack-table td {
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td select {
+    width: 100%;
+    max-width: 12rem;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .stack-table :is(.stack-title, .stack-full, .stack-heading td) {
+    grid-column: 1 / -1;
+  }
+  .stack-table .stack-title {
+    padding-right: 2rem;
+  }
+  .stack-table .stack-check {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+  }
+}
+@media (width < 40rem) {
+  .stack-table .stack-extra {
+    display: none;
+  }
+}
+/* Taller touch area for links in cards, without moving anything */
+@media (width < 80rem) {
+  .stack-table td a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}
