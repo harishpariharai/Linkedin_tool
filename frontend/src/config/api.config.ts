@@ -37,7 +37,7 @@ export const API_CONFIG = {
     notifications: null as ApiPath, // Record<event, boolean[]> in the order bell, push, WhatsApp, digest
   },
   connections: { list: null as ApiPath }, // GET -> Connections (see common/types/connections.ts)
-  ai: { generateTemplate: null as ApiPath }, // POST body: { request, channel, purpose, tone } -> AiOption[]
+  ai: { generateTemplate: "/api/ai/templates" as ApiPath }, // POST body: { request, channel, purpose, tone } -> AiOption[]
 };
 
 /** If the backend's JSON has a different shape, convert it here. */
